@@ -1,0 +1,9 @@
+data/
+outputs/
+reports/
+__pycache__/
+*.pyc
+.cache/
+.ipynb_checkpoints/
+*.egg-info/
+.claude/

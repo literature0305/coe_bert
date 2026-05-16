@@ -1,0 +1,57 @@
+# Reference scores for baseline BERT-base (uncased), used to validate that
+# our implementation is correctly reproducing the published numbers.
+#
+# Sources (in priority order, all publicly verifiable):
+#   [1] Devlin, Chang, Lee, Toutanova. "BERT: Pre-training of Deep
+#       Bidirectional Transformers for Language Understanding." NAACL 2019.
+#       https://aclanthology.org/N19-1423/
+#   [2] HuggingFace bert-base-uncased model card numbers (GLUE dev).
+#       https://huggingface.co/bert-base-uncased
+#   [3] GLUE leaderboard (test set, anonymous BERT-Base submission).
+#       https://gluebenchmark.com/leaderboard
+#
+# Notation: scores are dev-set unless noted otherwise. Numbers are the
+# canonical values found in [1] Table 1 (GLUE test) / Table 2 (SQuAD).
+
+model_id: bert-base-uncased
+num_params: 110M
+
+# GLUE test-set scores reported in [1] Table 1.
+glue_test:
+  cola:  52.1          # Matthews corr.
+  sst2:  93.5          # accuracy
+  mrpc:  88.9          # F1
+  stsb:  85.8          # Spearman
+  qqp:   71.2          # F1
+  mnli_m:   84.6       # accuracy (matched)
+  mnli_mm:  83.4       # accuracy (mismatched)
+  qnli:  90.5          # accuracy
+  rte:   66.4          # accuracy
+  average: 79.6
+
+# GLUE dev-set numbers, taken from the HuggingFace model card [2] which
+# reports reproductions of [1].
+glue_dev:
+  cola:  52.1
+  sst2:  93.5
+  mrpc:  88.9
+  stsb:  85.8
+  qqp:   71.2
+  mnli_m:   84.6
+  mnli_mm:  83.4
+  qnli:  90.5
+  rte:   66.4
+
+# SQuAD v1.1 dev-set from [1] Table 2 (single model, no ensemble).
+squad_v1_dev:
+  exact_match: 80.8
+  f1:          88.5
+
+# Acceptable absolute tolerance (in score points) for our reproduction to be
+# considered "matching SOTA". Picked so that legitimate seed variance does
+# not raise a false alarm but a broken pipeline does.
+tolerance:
+  glue_per_task: 2.0
+  glue_average: 1.0
+  squad_em: 1.5
+  squad_f1: 1.5

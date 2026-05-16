@@ -1,0 +1,87 @@
+# GLUE finetuning hyperparameters per task.
+#
+# Defaults follow the BERT paper Appendix A.3 (Devlin et al., 2019):
+# learning rate in {2e-5, 3e-5, 4e-5, 5e-5}; batch size 32; 3 epochs (small
+# tasks 5). We pick the single most commonly reported setting per task.
+
+defaults:
+  max_seq_length: 128
+  per_device_train_batch_size: 32
+  per_device_eval_batch_size: 64
+  weight_decay: 0.0
+  warmup_ratio: 0.1
+  lr_scheduler_type: linear
+  optimizer: adamw
+  adam_epsilon: 1.0e-8
+  max_grad_norm: 1.0
+  bf16: true
+  seed: 42
+  metric_for_best_model: eval_metric
+  greater_is_better: true
+
+tasks:
+  cola:
+    dataset: glue
+    subset: cola
+    num_labels: 2
+    is_regression: false
+    metric: matthews_correlation
+    learning_rate: 2.0e-5
+    num_train_epochs: 5
+  sst2:
+    dataset: glue
+    subset: sst2
+    num_labels: 2
+    is_regression: false
+    metric: accuracy
+    learning_rate: 2.0e-5
+    num_train_epochs: 3
+  mrpc:
+    dataset: glue
+    subset: mrpc
+    num_labels: 2
+    is_regression: false
+    metric: f1
+    learning_rate: 2.0e-5
+    num_train_epochs: 5
+  stsb:
+    dataset: glue
+    subset: stsb
+    num_labels: 1
+    is_regression: true
+    metric: pearson
+    learning_rate: 2.0e-5
+    num_train_epochs: 5
+  qqp:
+    dataset: glue
+    subset: qqp
+    num_labels: 2
+    is_regression: false
+    metric: f1
+    learning_rate: 2.0e-5
+    num_train_epochs: 3
+  mnli:
+    dataset: glue
+    subset: mnli
+    num_labels: 3
+    is_regression: false
+    metric: accuracy
+    learning_rate: 2.0e-5
+    num_train_epochs: 3
+    eval_splits: [validation_matched, validation_mismatched]
+  qnli:
+    dataset: glue
+    subset: qnli
+    num_labels: 2
+    is_regression: false
+    metric: accuracy
+    learning_rate: 2.0e-5
+    num_train_epochs: 3
+  rte:
+    dataset: glue
+    subset: rte
+    num_labels: 2
+    is_regression: false
+    metric: accuracy
+    learning_rate: 2.0e-5
+    num_train_epochs: 5
